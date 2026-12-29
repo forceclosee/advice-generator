@@ -15,6 +15,7 @@ import { site } from "#/lib/site";
 
 import globalCss from "#/styles/global.css?url";
 import favicon from "/icon.svg";
+import Footer from "#/components/footer";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -111,7 +112,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body suppressHydrationWarning>
-				{children}
+				<div className="grid grid-rows-[1fr_auto] min-block-svh">
+					{children}
+					<Footer />
+				</div>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",
