@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+	/* fonts */
+	--font-sans: "Manrope Variable", sans-serif;
+}
