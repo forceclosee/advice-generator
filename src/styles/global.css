@@ -10,9 +10,10 @@
 	--color-bg-page: oklch(0.2686 0.0244 261.26);
 	--color-bg-card: oklch(0.3482 0.0279 259.85);
 
-	--color-primary: oklch(0.8913 0.186 156.97);
+	--color-primary: oklch(0.8913 0.17 156.97);
 
 	--color-text: oklch(0.9018 0.024 216.16);
+	--color-text-inverse: oklch(0.2714 0.0246 261.11);
 
 	--color-text-error: oklch(0.7381 0.1586 22.22);
 }
@@ -102,5 +103,18 @@
 	&:hover {
 		--d: 100%;
 		--p: 100%;
+	}
+}
+
+@utility wave {
+	animation: wave 2s linear infinite;
+}
+
+@keyframes wave {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
 	}
 }
