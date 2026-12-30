@@ -81,6 +81,29 @@
 	}
 }
 
+@layer components {
+	.loader {
+		--color-1: var(--color-text-inverse);
+		--size: 1px;
+		inline-size: calc(24 * var(--size));
+		block-size: calc(24 * var(--size));
+		border: solid calc(3 * var(--size)) var(--color-1);
+		border-block-end-color: transparent;
+		border-radius: 50%;
+		display: inline-block;
+		animation: rotation 1s linear infinite;
+	}
+
+	@keyframes rotation {
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
+	}
+}
+
 @utility squircle {
 	corner-shape: squircle;
 }

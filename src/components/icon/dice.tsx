@@ -1,4 +1,4 @@
-export default function Dice() {
+export function Dice() {
 	return (
 		<svg
 			width="24"

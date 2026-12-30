@@ -3,14 +3,18 @@ import {
 	useSuspenseQuery,
 } from "@tanstack/react-query";
 import { ErrorBoundary } from "react-error-boundary";
-import { RefreshCw } from "lucide-react";
-import { Button } from "./ui/button";
 import { Suspense } from "react";
+import { RefreshCw } from "lucide-react";
+
 import { adviceQueryOptions } from "#/query-options/advice-query-options";
-import Dice from "./icon/dice";
+import { cn } from "#/utils/class-helper";
+
+import { Button } from "#/components/ui/button";
+import { Skeleton } from "#/components/ui/skeleton";
+import { Dice } from "#/components/icon/dice";
+
 import dividerMobile from "#/icons/pattern-divider-mobile.svg";
 import dividerDesktop from "#/icons/pattern-divider-desktop.svg";
-import { Skeleton } from "./ui/skeleton";
 
 export default function AdviceWrapper() {
 	return (
@@ -33,18 +37,22 @@ export default function AdviceWrapper() {
 function AdviceCard() {
 	const { data, refetch, isFetching } = useSuspenseQuery(adviceQueryOptions());
 
-	if (isFetching) {
-		return <AdviceSkeleton />;
-	}
-
 	return (
 		<div className="grid justify-items-center rounded-2xl bg-bg-card p-[clamp(2.5rem,2.211rem+1.2326vw,3rem)] max-inline-135 squircle">
-			<span className="text-[clamp(0.6875rem,0.6152rem+0.3081vw,0.8125rem)] font-medium tracking-[0.3em] text-primary uppercase">
+			<span
+				className={cn(
+					"text-[clamp(0.6875rem,0.6152rem+0.3081vw,0.8125rem)] font-medium tracking-[0.3em] text-primary uppercase",
+					{ "opacity-60": isFetching },
+				)}>
 				Advice #{data.slip.id}
 			</span>
 
 			<blockquote className="mbs-5.5">
-				<p className="text-center text-[clamp(1.5rem,1.3555rem+0.6163vw,1.75rem)] font-extrabold">
+				<p
+					className={cn(
+						"text-center text-[clamp(1.5rem,1.3555rem+0.6163vw,1.75rem)] font-extrabold",
+						{ "opacity-60": isFetching },
+					)}>
 					“{data.slip.advice}”
 				</p>
 			</blockquote>
@@ -63,10 +71,14 @@ function AdviceCard() {
 			<Button
 				variant="dice"
 				onClick={() => refetch()}
-				className="mbs-[clamp(2.0625rem,1.8097rem+1.0785vw,2.5rem)] -mbe-[clamp(4rem,3.4221rem+2.4653vw,5rem)]"
+				disabled={isFetching}
+				className={cn(
+					"mbs-[clamp(2.0625rem,1.8097rem+1.0785vw,2.5rem)] -mbe-[clamp(4rem,3.4221rem+2.4653vw,5rem)]",
+					{ "opacity-60": isFetching },
+				)}
 				title="Generate new advice"
 				aria-label="Generate new advice">
-				<Dice />
+				{isFetching ? <span className="loader" /> : <Dice />}
 			</Button>
 		</div>
 	);
