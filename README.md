@@ -1,204 +1,154 @@
-Welcome to your new TanStack Start app!
+# Advice Generator
 
-# Getting Started
+A responsive app that shows a random piece of advice from the [Advice Slip API](https://api.adviceslip.com/). Click the dice button to roll for a new one.
 
-To run this application:
+<div align="center">
+  <a href="https://tanstack.com/start/latest">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Tanstack%20Start.svg?theme=green&amp;logo=tanstack&amp;mode=dark">
+      <img alt="badge" src="https://shieldcn.dev/badge/Tanstack%20Start.svg?theme=green&amp;logo=tanstack&amp;mode=light">
+    </picture>
+  </a>
+  <a href="https://react.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/React.svg?variant=branded&amp;brand=react">
+      <img alt="React" src="https://shieldcn.dev/badge/React.svg?variant=branded&amp;brand=react&amp;mode=light">
+    </picture>
+  </a>
+  <a href="https://www.typescriptlang.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/TypeScript.svg?brand=typescript&amp;mode=dark">
+      <img alt="TypeScript" src="https://shieldcn.dev/badge/TypeScript.svg?brand=typescript&amp;mode=light">
+    </picture>
+  </a>
+  <a href="https://tailwindcss.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Tailwind%20CSS.svg?brand=tailwindcss&amp;mode=dark">
+      <img alt="Tailwind CSS" src="https://shieldcn.dev/badge/Tailwind%20CSS.svg?brand=tailwindcss&amp;mode=light">
+    </picture>
+  </a>
+</div>
 
-```bash
-pnpm install
-pnpm dev
-```
+![Advice Generator showing advice #169: "Do something selfless." on a dark card with a green dice button](./public/screenshot.png)
 
-# Building For Production
+<details>
+<summary>Table of Contents</summary>
 
-To build this application for production:
+- [What This Does](#what-this-does)
+- [Demo](#demo)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Setup](#setup)
+  - [Scripts](#scripts)
+- [How It Works](#how-it-works)
+- [Author](#author)
+- [Acknowledgements](#acknowledgements)
 
-```bash
-pnpm build
-```
+</details>
 
-## Styling
+## What This Does
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+The app displays a random advice slip, including its number and quote, inside a card that adapts from mobile to desktop layouts. A dice button at the bottom of the card requests a fresh piece of advice on demand.
 
-### Removing Tailwind CSS
+## Demo
 
-If you prefer not to use Tailwind CSS:
+- **Live site:** <https://advice-generator.forceclose.workers.dev/>
 
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+## Features
 
-## Linting & Formatting
+- Responsive layout that follows the mobile and desktop designs
+- Fetches a new random advice slip when the dice button is clicked
+- Loading skeleton on the initial fetch
+- Keeps the current advice visible at reduced opacity while fetching the next slip, with a spinner replacing the dice icon and the button disabled until it finishes
+- Error state with a retry button when the API request fails
+- Hover and active states for interactive elements
+- Accessible labels, visible keyboard focus styles, and a screen-reader-only page heading
+- Fluid typography and spacing with CSS `clamp()`
 
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
+## Tech Stack
 
+| Layer      | Tech                                                                           |
+| ---------- | ------------------------------------------------------------------------------ |
+| Framework  | TanStack Start + React 19 (TanStack Router file-based routing, TanStack Query) |
+| Styling    | Tailwind CSS v4 (CSS-first `@theme` tokens, logical properties, fluid sizing)  |
+| Font       | Manrope Variable via Fontsource                                                |
+| Icons      | Lucide React + custom inline SVG dice icon                                     |
+| Validation | Zod v4 (API response validation)                                               |
+| Tooling    | Vite 8, TypeScript 7, Biome, pnpm 12.5.1                                       |
+| Hosting    | Cloudflare Workers (Cloudflare Vite plugin + `cf` CLI)                         |
 
-```bash
-pnpm lint
-pnpm format
-pnpm check
-```
+## Getting Started
 
+### Prerequisites
 
-## Deploy to Cloudflare Workers
+- **Node.js 22.12+** (minimum required by TanStack Start)
+- **pnpm 12.5.1** (pinned via `packageManager` in `package.json`)
 
-1. Sign in with `npx cf auth login`.
-2. Run your package manager's `deploy` script to build and deploy the app.
+### Setup
 
-To upload secrets on the first deploy, build the app and run `npx cf deploy --prebuilt --secrets-file .env`. Keep the secrets file out of version control. To update a secret on an existing Worker, run `npx cf workers secrets update MY_VAR --type secret_text --worker tanstack-start-app`. Use your Worker name if you changed it.
+1. Clone the repository
 
-Set public values under `worker.env` in `cloudflare.config.ts`. For KV, D1, R2, and Durable Object bindings, see the [Cloudflare config reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+   ```bash
+   git clone https://github.com/forceclosee/advice-generator.git
+   ```
 
+2. Go to the project directory
 
+   ```bash
+   cd advice-generator
+   ```
 
-## Routing
+3. Install dependencies
 
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
+   ```bash
+   pnpm install
+   ```
 
-### Adding A Route
+4. Start the dev server
 
-To add a new route to your application just add a new file in the `./src/routes` directory.
+   ```bash
+   pnpm dev
+   ```
 
-TanStack will automatically generate the content of the route file for you.
+   Then open <http://localhost:3000>.
 
-Now that you have two routes you can use a `Link` component to navigate between them.
+### Scripts
 
-### Adding Links
+| Command                | Purpose                                                             |
+| ---------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`             | Start the Vite dev server on port 3000                              |
+| `pnpm build`           | Build the production bundle                                         |
+| `pnpm preview`         | Preview the production build locally                                |
+| `pnpm deploy`          | Build and deploy to Cloudflare Workers with the `cf` CLI            |
+| `pnpm lint`            | Run the Biome linter                                                |
+| `pnpm check`           | Run Biome checks (lint + format)                                    |
+| `pnpm fix`             | Apply Biome lint fixes and formatting                               |
+| `pnpm generate-routes` | Alias of `pnpm build` (regenerates the route tree via `vite build`) |
 
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
+## How It Works
 
-```tsx
-import { Link } from "@tanstack/react-router";
-```
+The home route starts loading an advice slip through TanStack Query. The `adviceQueryOptions()` query calls the `getAdvice` server function, which fetches `https://api.adviceslip.com/advice` on the server and validates the response with Zod before returning it.
 
-Then anywhere in your JSX you can use it like so:
+`AdviceCard` reads the result with `useSuspenseQuery`:
 
-```tsx
-<Link to="/about">About</Link>
-```
+- While the first request is pending, a `<Suspense>` boundary renders `AdviceSkeleton`.
+- If the request fails, an error boundary paired with `QueryErrorResetBoundary` shows a retry button.
+- Clicking the dice button calls `refetch()` and disables the button while the new slip loads. The current advice stays on screen at reduced opacity with a spinner in place of the dice icon. The query disables refetching on mount and window focus and sets `staleTime: Infinity`, so a new slip is fetched only when the button is pressed.
 
-This will create a link that will navigate to the `/about` route.
+## Author
 
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
+- GitHub - [Force Close](https://github.com/forceclosee)
+- Frontend Mentor - [@forceclosee](https://www.frontendmentor.io/profile/forceclosee)
+- X - [@forceclosee](https://x.com/forceclosee)
 
-### Using A Layout
+## Acknowledgements
 
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
+- Challenge brief and designs: [Advice generator app challenge](https://www.frontendmentor.io/challenges/advice-generator-app-QdUG-13db) (original brief kept in [`.docs/README.md`](./.docs/README.md))
+- [Advice Slip API](https://api.adviceslip.com/) for the advice data
+- [Fluid Typography calculator](https://royalfig.github.io/fluid-typography-calculator/)
 
-Here is an example layout that includes a header:
+---
 
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+_Last reviewed: December 30, 2026_
